@@ -6,7 +6,7 @@ Built with Next.js (App Router), Tailwind CSS and MDX, and hosted on Vercel.
 
 ## Run it locally
 
-Needs Node.js 20.9 or later and [pnpm](https://pnpm.io).
+Needs Node.js 24 and [pnpm](https://pnpm.io).
 
 ```sh
 pnpm install
