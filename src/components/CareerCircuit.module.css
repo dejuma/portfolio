@@ -1,3 +1,16 @@
+/* --side and --gap: the page's shared columns, see .columns in globals.css. */
+.list {
+  --side: 17.5rem;
+  --gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .list {
+    --side: 20rem;
+    --gap: 3.5rem;
+  }
+}
+
 .row {
   display: grid;
   grid-template-columns: 3rem minmax(0, 1fr);
@@ -22,7 +35,6 @@
 }
 
 .text {
-  max-width: 36rem;
   padding-bottom: 2.5rem;
 }
 
@@ -58,8 +70,8 @@
 
 @media (min-width: 768px) {
   .row {
-    grid-template-columns: 17.5rem minmax(0, 1fr);
-    column-gap: 2.5rem;
+    grid-template-columns: var(--side) minmax(0, 38rem);
+    column-gap: var(--gap);
     min-height: 11.5rem;
   }
 

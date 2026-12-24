@@ -33,7 +33,7 @@ export default async function RootLayout({ children }) {
   const nav = await getNav();
   return (
     <html lang="en-GB" className={overpass.variable}>
-      <body className="mx-auto flex min-h-screen max-w-4xl flex-col px-5">
+      <body className="mx-auto flex min-h-screen max-w-5xl flex-col px-5">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-paper focus:p-2"

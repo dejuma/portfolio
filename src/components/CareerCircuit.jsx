@@ -81,7 +81,7 @@ export default function CareerCircuit({ jobs }) {
   const startsIn = (list) => list.reduce((total, job) => total + (job.starts?.length ?? 0), 0);
 
   return (
-    <ol>
+    <ol className={styles.list}>
       {jobs.map((job, i) => {
         const current = i === 0;
         const delay = (jobs.length - 1 - i) * 0.15;

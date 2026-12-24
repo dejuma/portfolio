@@ -6,11 +6,11 @@ import { education, experience, projects, site } from "@/lib/site";
 // The heading column matches the career diagram's, so all the text lines up.
 function Section({ id, title, children }) {
   return (
-    <section aria-labelledby={id} className="mt-16 gap-x-10 md:grid md:grid-cols-[17.5rem_minmax(0,1fr)]">
+    <section aria-labelledby={id} className="columns mt-16">
       <h2 id={id} className="mb-4 scroll-mt-6 text-2xl font-bold leading-tight">
         {title}
       </h2>
-      <div className="max-w-xl">{children}</div>
+      <div>{children}</div>
     </section>
   );
 }
@@ -26,7 +26,7 @@ export default async function Home() {
       <h1 className="text-4xl font-extrabold leading-none tracking-tight sm:text-6xl">
         {site.name}
       </h1>
-      <p className="mt-5 max-w-2xl text-xl leading-snug sm:text-2xl sm:leading-snug">
+      <p className="mt-5 max-w-4xl text-xl leading-snug sm:text-2xl sm:leading-snug">
         Solutions architect with a background in software engineering, data and test.
       </p>
       <p className="mt-4 max-w-2xl text-muted">
