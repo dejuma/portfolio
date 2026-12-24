@@ -25,6 +25,19 @@
   }
 }
 
+/* Sizes are in rem, so this scales the whole layout up on large screens. */
+@media (min-width: 1280px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: 125%;
+  }
+}
+
 @layer base {
   body {
     @apply bg-paper font-sans leading-relaxed text-ink;
@@ -40,6 +53,27 @@
 }
 
 @layer components {
+  /* Heading column beside a text column; the career diagram uses the same one. */
+  .columns {
+    --side: 17.5rem;
+    --gap: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .columns {
+      display: grid;
+      grid-template-columns: var(--side) minmax(0, 38rem);
+      column-gap: var(--gap);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .columns {
+      --side: 20rem;
+      --gap: 3.5rem;
+    }
+  }
+
   .label {
     @apply text-base text-muted;
   }
