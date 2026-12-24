@@ -9,9 +9,9 @@ export default async function EntryPage({ section, slug, backLabel }) {
   const { Content } = entry;
 
   return (
-    <article>
+    <article className="max-w-2xl">
+      <h1 className="mb-3 text-3xl font-extrabold leading-tight sm:text-4xl sm:leading-tight tracking-tight">{entry.title}</h1>
       <EntryMeta entry={entry} />
-      <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight">{entry.title}</h1>
       <p className="mt-4 text-lg text-muted">{entry.summary}</p>
       <Content />
       <p className="mt-14 border-t border-rule pt-5">
