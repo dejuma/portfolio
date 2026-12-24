@@ -1,39 +1,40 @@
-# Oluwadunsin Olesin - Portfolio
+# olesin.me
 
-Welcome to my portfolio repository! This is where I showcase my projects and skills. You can also view the live version of my portfolio at [olesin.me](https://olesin.me).
+My portfolio: a short CV, learning notes and architecture case studies.
 
-## Stack
+Built with Next.js (App Router), Tailwind CSS and MDX, and hosted on Vercel.
 
-- React
-- Next.js
-- Tailwind CSS
+## Run it locally
 
-## Learning Experience
+Needs Node.js 20.9 or later and [pnpm](https://pnpm.io).
 
-While working on this portfolio, I had the opportunity to learn and utilize several technologies, including:
+```sh
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm lint
+pnpm build
+```
 
-- Next.js and React.js for building efficient and dynamic user interfaces.
-- Tailwind CSS for responsive and visually appealing designs.
+## Add a post
 
-## Deployment
+Create an `.mdx` file in `src/content/learning` or `src/content/architecture`. The file name becomes the address. Start it with:
 
-My portfolio is deployed on [Vercel](https://vercel.com/). Vercel makes it easy to deploy and manage Next.js applications with automatic deployments triggered by updates to this GitHub repository.
+```js
+export const meta = {
+  title: "Post title",
+  date: "2026-12-24", // newest first
+  tags: ["Topic"],
+  summary: "One sentence.",
+  draft: true, // delete this line to publish
+};
+```
 
-## Deployment Process
+Drafts appear locally and on Vercel previews, but not on the live site.
 
-To build and deploy the portfolio, follow these steps:
+Case studies use these headings: Context, Requirements, Options considered, Decision, Trade-offs, What I'd change.
 
-1. Install project dependencies: `npm install`
-2. Build the Next.js project: `npm run build`
-3. Export the project: `npm run export`
+For a diagram, use a `mermaid` code block. Add `accTitle` and `accDescr` lines so screen readers can describe it.
 
-## Contact
+## Update the CV
 
-- Name: Oluwadunsin Olesin
-- Website: [olesin.me](https://olesin.me)
-- GitHub: [https://github.com/dejuma](https://github.com/dejuma)
-- LinkedIn: [https://www.linkedin.com/in/olesin/](https://www.linkedin.com/in/olesin/)
-
-Feel free to reach out to me for collaboration, questions, or any inquiries. I'm excited to connect!
-
----
+Replace `public/oluwadunsin-olesin-cv.pdf`, keeping the file name, and update the text in `src/lib/site.js` to match.

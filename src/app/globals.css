@@ -2,86 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-/* :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+:root {
+  color-scheme: light dark;
+  --paper: #faf9f6;
+  --ink: #1b1f27;
+  --muted: #555c68;
+  --rule: #d9d6cd;
+  --panel: #f1efe8;
+  --accent: #1e40af;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-body {
-  background-color: #111827;
-} */
-html {
-  --scroll-behavior: smooth !important;
-  scroll-behavior: smooth !important;
-}
-
-@media (max-width: 640px) {
-  .text-center.mb-5.sm\:py-10.md\:py-10.lg\:py-20 h2 {
-    margin-top: 50px; /* Adjust this value to control the spacing */
-  }
-}
-
-@media (max-height: 1050px) {
-  #hero,
-  #about {
-    margin-top: 100px; /* Adjust this value to control the spacing */
-  }
-}
-
-@media (max-width: 380px) {
-  .unique-p-tag {
-    margin-top: 80px; 
-  }
-}
-
-@media (max-width: 280px) {
-  .unique-p-tag {
-    padding-top: 95px; 
+    --paper: #12151b;
+    --ink: #e6e8ec;
+    --muted: #a3abb8;
+    --rule: #2d333e;
+    --panel: #1a1f28;
+    --accent: #9dbaff;
   }
 }
 
 @layer base {
   body {
-    @apply bg-[#111827] text-gray-400 tracking-wide;
+    @apply bg-paper font-sans leading-relaxed text-ink;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-bold;
+  a {
+    @apply text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
-  h1 {
-    @apply text-4xl sm:text-5xl md:text-6xl;
+  :focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-sm text-muted;
   }
 
-  h2 {
-    @apply text-3xl sm:text-4xl;
+  .section-title {
+    @apply border-b border-rule pb-2 text-xl font-semibold;
   }
-
-  li {
-    @apply cursor-pointer;
-  }
-
-  .no-cursor-pointer {
-    cursor: auto !important;
-  }
-  
-
-  button {
-    @apply shadow-md shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white;
-  }
- 
 }
