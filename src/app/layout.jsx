@@ -1,11 +1,11 @@
 import "./globals.css";
 import Image from "next/image";
 import Link from "next/link";
-import { Inter } from "next/font/google";
+import { Overpass } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass" });
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -23,7 +23,7 @@ const nav = [
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-GB" className={inter.variable}>
+    <html lang="en-GB" className={overpass.variable}>
       <body className="mx-auto flex min-h-screen max-w-2xl flex-col px-5">
         <a
           href="#main"

@@ -4,22 +4,24 @@
 
 :root {
   color-scheme: light dark;
-  --paper: #faf9f6;
-  --ink: #1b1f27;
-  --muted: #555c68;
-  --rule: #d9d6cd;
-  --panel: #f1efe8;
-  --accent: #1e40af;
+  --paper: #f1f5f2;
+  --ink: #10241c;
+  --muted: #4c6157;
+  --rule: #c5d3cb;
+  --panel: #e5ece7;
+  --accent: #0f4a38;
+  --copper: #955218; /* Career diagram only. */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #12151b;
-    --ink: #e6e8ec;
-    --muted: #a3abb8;
-    --rule: #2d333e;
-    --panel: #1a1f28;
-    --accent: #9dbaff;
+    --paper: #0d1c16;
+    --ink: #e3ece6;
+    --muted: #a3b5aa;
+    --rule: #2c4237;
+    --panel: #152820;
+    --accent: #93d4b7;
+    --copper: #d9a066;
   }
 }
 
@@ -39,10 +41,6 @@
 
 @layer components {
   .label {
-    @apply font-mono text-sm text-muted;
-  }
-
-  .section-title {
-    @apply border-b border-rule pb-2 text-xl font-semibold;
+    @apply text-base text-muted;
   }
 }

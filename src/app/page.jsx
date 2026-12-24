@@ -5,7 +5,7 @@ import { education, experience, projects, site } from "@/lib/site";
 function Section({ id, title, children }) {
   return (
     <section aria-labelledby={id} className="mt-14">
-      <h2 id={id} className="section-title scroll-mt-6">
+      <h2 id={id} className="scroll-mt-6 text-2xl font-bold">
         {title}
       </h2>
       {children}
