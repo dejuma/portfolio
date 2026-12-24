@@ -1,0 +1,52 @@
+export const meta = {
+  title: "Rebuilding olesin.me",
+  date: "2026-12-24",
+  tags: ["Next.js", "MDX"],
+  summary: "Turning an old software engineering portfolio into a short CV with room for notes and case studies.",
+  draft: true,
+};
+
+> Draft: check this matches your own reasoning, then delete this note and the `draft: true` line to publish.
+
+## Context
+
+The previous version of this site described me as a junior software engineer. I have since moved into solutions architecture. The site also ran a version of Next.js with a known vulnerability, and its contact form could not send email.
+
+## Requirements
+
+- Work as a short CV, with the full CV one click away
+- Hold learning posts and case studies, with diagrams
+- Be fast, accessible and usable on a phone
+- Add few new dependencies
+
+## Options considered
+
+**Contact:** repair the form, or replace it with an email link. Repairing it meant keeping mail credentials and server code for one feature.
+
+**Diagrams:** draw them in the visitor's browser, or turn them into images during the build. Building them ahead of time needs a headless browser in the build.
+
+**Design:** a plain document style, or a darker style closer to the old site.
+
+## Decision
+
+Posts are MDX files in the site's repository, so publishing is a commit. Diagrams are written as text and drawn in the browser. Contact is an email link, and the design is the plain document style.
+
+```mermaid
+flowchart TD
+  accTitle: How a post reaches a reader
+  accDescr: MDX files in the Git repository are built into static pages by Next.js on Vercel. The reader's browser loads the page, and loads Mermaid only when the page has a diagram.
+  A[MDX file in Git] --> B[Next.js build on Vercel]
+  B --> C[Static page]
+  C --> D[Reader's browser]
+  D -->|only if the page has a diagram| E[Load Mermaid and draw it]
+```
+
+## Trade-offs
+
+- Publishing needs a commit, so there is no editing from a web form.
+- Pages with diagrams download more JavaScript than the others.
+- An email link shows my address publicly, but there is no form to maintain.
+
+## What I'd change
+
+_Add this once the site has been live for a while._
