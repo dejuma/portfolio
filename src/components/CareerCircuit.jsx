@@ -6,28 +6,30 @@ const SLIM = { step: 8, x0: 5, y0: 14, drop: 14, bundle: 4, pad: 3, node: 15, le
 
 const lineX = (size, index) => size.x0 + index * size.step;
 
-function Line({ delay, ...props }) {
-  return <path pathLength="1" className={styles.line} style={{ animationDelay: `${delay}s` }} {...props} />;
+const animate = (delay) => ({ animationDelay: `${delay}s` });
+
+/** A vertical line, drawn upwards from `from` to the top of the row. */
+function Rise({ x, from, to = "-1", delay }) {
+  return <line x1={x} x2={x} y1={from} y2={to} pathLength="1" className={styles.line} style={animate(delay)} />;
 }
 
-/** One job's stretch of the diagram: earlier lines pass through, new ones start. */
+/** One past job: its disciplines start here, and older ones pass through. */
 function Stretch({ size, before, starts, delay, className }) {
-  const throughLines = Array.from({ length: before }, (_, i) => lineX(size, i));
   return (
     <svg aria-hidden="true" className={`${styles.svg} ${className}`}>
-      {throughLines.map((x) => (
-        <line key={x} x1={x} x2={x} y1="-1" y2="100%" pathLength="1" className={styles.line} style={{ animationDelay: `${delay}s` }} />
+      {Array.from({ length: before }, (_, i) => (
+        <Rise key={i} x={lineX(size, i)} from="100%" delay={delay} />
       ))}
       {starts.map((name, i) => {
         const x = lineX(size, before + i);
-        const y = size.y0 + i * size.drop;
-        const style = { animationDelay: `${delay + i * 0.06}s` };
+        // The rightmost line starts highest, which leaves room for the labels.
+        const y = size.y0 + (starts.length - 1 - i) * size.drop;
         return (
           <g key={name}>
-            <line x1={x} x2={x} y1={y + size.pad} y2="100%" pathLength="1" className={styles.line} style={style} />
-            <circle cx={x} cy={y} r={size.pad} className={styles.pad} style={style} />
+            <Rise x={x} from={y - size.pad} delay={delay} />
+            <circle cx={x} cy={y} r={size.pad} className={styles.pad} style={animate(delay)} />
             {size.labels && (
-              <text x={x + 13} y={y + 5} className={styles.name} style={style}>
+              <text x={x + 13} y={y + 5} className={styles.name} style={animate(delay)}>
                 {name}
               </text>
             )}
@@ -38,65 +40,67 @@ function Stretch({ size, before, starts, delay, className }) {
   );
 }
 
-/** Where every line bends at 45 degrees, bundles up and joins the current job. */
+const nodeY = (size) => size.node + 2;
+
+/** The current job, where every line bends at 45 degrees and bundles together. */
 function Join({ size, count, delay, className }) {
   const mid = (count - 1) / 2;
   const centre = lineX(size, mid);
-  const nodeY = joinY(size, count);
+  const bendY = nodeY(size) + size.node + size.lead + mid * (size.step - size.bundle);
+  const nodeStyle = animate(delay + 0.7);
   return (
     <svg aria-hidden="true" className={`${styles.svg} ${className}`}>
       {Array.from({ length: count }, (_, i) => {
         const from = lineX(size, i);
         const offset = (i - mid) * size.bundle;
         const to = centre + offset;
-        const bendEnd = size.lead + Math.abs(from - to);
-        const end = nodeY - Math.sqrt(size.node ** 2 - offset ** 2);
-        return <Line key={i} delay={delay} d={`M${from} -1V${size.lead}L${to} ${bendEnd}V${end}`} />;
+        const end = nodeY(size) + Math.sqrt(size.node ** 2 - offset ** 2);
+        return (
+          <g key={i}>
+            <Rise x={from} from="100%" to={bendY} delay={delay} />
+            <path
+              d={`M${from} ${bendY + 1}V${bendY}L${to} ${bendY - Math.abs(from - to)}V${end}`}
+              pathLength="1"
+              className={styles.line}
+              style={animate(delay + 0.35)}
+            />
+          </g>
+        );
       })}
-      <circle cx={centre} cy={nodeY} r={size.node} className={styles.pad} style={{ animationDelay: `${delay + 0.45}s` }} />
-      <circle cx={centre} cy={nodeY} r={size.node / 2} className={styles.core} style={{ animationDelay: `${delay + 0.45}s` }} />
+      <circle cx={centre} cy={nodeY(size)} r={size.node} className={styles.pad} style={nodeStyle} />
+      <circle cx={centre} cy={nodeY(size)} r={size.node / 2} className={styles.core} style={nodeStyle} />
     </svg>
   );
 }
 
-/** Centre of the final node; the job title is lined up with it. */
-function joinY(size, count) {
-  const bend = ((count - 1) / 2) * (size.step - size.bundle);
-  return size.lead + bend + size.lead + size.node;
-}
-
 /**
- * The jobs as an ordinary list, oldest first, beside a drawing of each
- * discipline starting where it was first practised and joining at the last job.
+ * The jobs as an ordinary list, newest first, beside a drawing of each
+ * discipline starting where it was first practised and feeding the current job.
  */
 export default function CareerCircuit({ jobs }) {
-  const rows = [];
-  let count = 0;
-  for (const job of jobs) {
-    const starts = job.starts ?? [];
-    rows.push({ job, starts, before: count });
-    count += starts.length;
-  }
+  const startsIn = (list) => list.reduce((total, job) => total + (job.starts?.length ?? 0), 0);
 
   return (
-    <ol className={styles.list}>
-      {rows.map(({ job, starts, before }, i) => {
-        const last = i === rows.length - 1;
-        const delay = 0.2 + i * 0.45;
-        const Drawing = last ? Join : Stretch;
-        const shared = last ? { count, delay } : { before, starts, delay };
+    <ol>
+      {jobs.map((job, i) => {
+        const current = i === 0;
+        const delay = 0.2 + (jobs.length - 1 - i) * 0.35;
+        const Drawing = current ? Join : Stretch;
+        const shared = current
+          ? { count: startsIn(jobs), delay }
+          : { before: startsIn(jobs.slice(i + 1)), starts: job.starts ?? [], delay };
         return (
           <li
             key={job.dates}
-            className={`${styles.row} ${last ? styles.last : ""}`}
-            style={last ? { "--join-wide": `${joinY(WIDE, count)}px`, "--join-slim": `${joinY(SLIM, count)}px` } : undefined}
+            className={`${styles.row} ${current ? styles.current : ""}`}
+            style={current ? { "--node-wide": `${nodeY(WIDE)}px`, "--node-slim": `${nodeY(SLIM)}px` } : undefined}
           >
             <div className={styles.drawing}>
               <Drawing size={WIDE} className={styles.wide} {...shared} />
               <Drawing size={SLIM} className={styles.slim} {...shared} />
             </div>
             <div className={styles.text}>
-              <h3 className={last ? "text-2xl font-bold leading-tight" : "text-lg font-bold leading-snug"}>
+              <h3 className={current ? "text-2xl font-bold leading-tight" : "text-lg font-bold leading-snug"}>
                 {job.role}, {job.org}
               </h3>
               <p className="label mt-1">{job.dates}</p>

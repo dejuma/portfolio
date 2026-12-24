@@ -9,7 +9,7 @@ export const site = {
 
 // Wording follows the CV. Update both together.
 // `starts` lists the disciplines first practised in that job, in the order the
-// career diagram draws them. Each one should also appear in the job's text.
+// career diagram draws them, left to right. Each one should also appear in the job's text.
 export const experience = [
   {
     role: "Solutions Architect",

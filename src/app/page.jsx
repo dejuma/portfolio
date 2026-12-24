@@ -45,7 +45,7 @@ export default async function Home() {
         <h2 id="experience" className="mb-8 scroll-mt-6 text-2xl font-bold leading-tight">
           Experience
         </h2>
-        <CareerCircuit jobs={[...experience].reverse()} />
+        <CareerCircuit jobs={experience} />
       </section>
 
       <Section id="projects" title="Projects">

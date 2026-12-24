@@ -27,8 +27,11 @@
 }
 
 /* Lines the current job's title up with the node. */
-.last .text {
-  padding-top: calc(var(--join-slim) - 0.9rem);
+.current .text {
+  padding-top: calc(var(--node-slim) - 0.9rem);
+}
+
+.row:last-child .text {
   padding-bottom: 0;
 }
 
@@ -60,7 +63,7 @@
     min-height: 11.5rem;
   }
 
-  .row:first-child {
+  .row:last-child {
     min-height: 0;
   }
 
@@ -72,8 +75,8 @@
     display: none;
   }
 
-  .last .text {
-    padding-top: calc(var(--join-wide) - 0.9rem);
+  .current .text {
+    padding-top: calc(var(--node-wide) - 0.9rem);
   }
 
   .line {
@@ -81,11 +84,11 @@
   }
 }
 
-/* One drawing pass on load, top to bottom. */
+/* One drawing pass on load, from the first job up to the current one. */
 @media (prefers-reduced-motion: no-preference) {
   .line {
     stroke-dasharray: 1;
-    animation: draw 0.5s linear backwards;
+    animation: draw 0.4s linear backwards;
   }
 
   .pad,
