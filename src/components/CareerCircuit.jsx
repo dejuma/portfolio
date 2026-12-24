@@ -47,7 +47,7 @@ function Join({ size, count, delay, className }) {
   const mid = (count - 1) / 2;
   const centre = lineX(size, mid);
   const bendY = nodeY(size) + size.node + size.lead + mid * (size.step - size.bundle);
-  const nodeStyle = animate(delay + 0.7);
+  const nodeStyle = animate(delay + 0.3);
   return (
     <svg aria-hidden="true" className={`${styles.svg} ${className}`}>
       {Array.from({ length: count }, (_, i) => {
@@ -62,7 +62,7 @@ function Join({ size, count, delay, className }) {
               d={`M${from} ${bendY + 1}V${bendY}L${to} ${bendY - Math.abs(from - to)}V${end}`}
               pathLength="1"
               className={styles.line}
-              style={animate(delay + 0.35)}
+              style={animate(delay + 0.15)}
             />
           </g>
         );
@@ -84,7 +84,7 @@ export default function CareerCircuit({ jobs }) {
     <ol>
       {jobs.map((job, i) => {
         const current = i === 0;
-        const delay = 0.2 + (jobs.length - 1 - i) * 0.35;
+        const delay = (jobs.length - 1 - i) * 0.15;
         const Drawing = current ? Join : Stretch;
         const shared = current
           ? { count: startsIn(jobs), delay }

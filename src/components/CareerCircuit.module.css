@@ -88,13 +88,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .line {
     stroke-dasharray: 1;
-    animation: draw 0.4s linear backwards;
+    animation: draw 0.2s linear backwards;
   }
 
   .pad,
   .core,
   .name {
-    animation: appear 0.25s ease-out backwards;
+    animation: appear 0.15s ease-out backwards;
   }
 }
 
