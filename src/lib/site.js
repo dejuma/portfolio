@@ -8,6 +8,8 @@ export const site = {
 };
 
 // Wording follows the CV. Update both together.
+// `starts` lists the disciplines first practised in that job, in the order the
+// career diagram draws them. Each one should also appear in the job's text.
 export const experience = [
   {
     role: "Solutions Architect",
@@ -19,12 +21,14 @@ export const experience = [
     role: "Software Engineer, Graduate Scheme",
     org: "Thales",
     dates: "Sep 2021 – Aug 2024",
+    starts: ["Software", "Systems", "DevOps", "Product ownership", "Data analysis"],
     text: "Rotated through software and systems engineering, DevOps and test, then product ownership and data analysis for an organisation-wide skills dashboard.",
   },
   {
     role: "Test Analyst",
     org: "TySy Managed Services EMEA",
     dates: "Apr 2021 – Sep 2021",
+    starts: ["Test"],
     text: "Test strategies and end-to-end test cases for in-house applications, IVR and telephony systems. Acted as test lead.",
   },
 ];
