@@ -1,0 +1,111 @@
+.row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+/* The drawing fills the row, so lines meet across rows whatever the text height. */
+.drawing {
+  position: relative;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wide {
+  display: none;
+}
+
+.text {
+  max-width: 36rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Lines the current job's title up with the node. */
+.current .text {
+  padding-top: calc(var(--node-slim) - 0.9rem);
+}
+
+.row:last-child .text {
+  padding-bottom: 0;
+}
+
+.line {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 2;
+}
+
+.pad {
+  fill: var(--paper);
+  stroke: var(--copper);
+  stroke-width: 2;
+}
+
+.core {
+  fill: var(--copper);
+}
+
+.name {
+  fill: var(--ink);
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+    min-height: 11.5rem;
+  }
+
+  .row:last-child {
+    min-height: 0;
+  }
+
+  .wide {
+    display: block;
+  }
+
+  .slim {
+    display: none;
+  }
+
+  .current .text {
+    padding-top: calc(var(--node-wide) - 0.9rem);
+  }
+
+  .line {
+    stroke-width: 2.5;
+  }
+}
+
+/* One drawing pass on load, from the first job up to the current one. */
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    stroke-dasharray: 1;
+    animation: draw 0.4s linear backwards;
+  }
+
+  .pad,
+  .core,
+  .name {
+    animation: appear 0.25s ease-out backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

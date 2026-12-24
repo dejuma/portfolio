@@ -15,10 +15,23 @@ export default function Mermaid({ chart }) {
     async function render() {
       try {
         const { default: mermaid } = await import("mermaid");
+        // Mermaid needs real colour values, so read the site's current ones.
+        const css = getComputedStyle(document.documentElement);
+        const colour = (name) => css.getPropertyValue(name).trim();
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
-          theme: dark.matches ? "dark" : "neutral",
+          theme: "base",
+          themeVariables: {
+            darkMode: dark.matches,
+            background: colour("--panel"),
+            primaryColor: colour("--paper"),
+            primaryTextColor: colour("--ink"),
+            primaryBorderColor: colour("--accent"),
+            lineColor: colour("--muted"),
+            textColor: colour("--ink"),
+            edgeLabelBackground: colour("--panel"),
+          },
         });
         const result = await mermaid.render(id, chart);
         if (current) setSvg(result.svg);

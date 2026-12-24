@@ -11,9 +11,10 @@ module.exports = {
         rule: "var(--rule)",
         panel: "var(--panel)",
         accent: "var(--accent)",
+        copper: "var(--copper)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-overpass)", "system-ui", "sans-serif"],
       },
     },
   },

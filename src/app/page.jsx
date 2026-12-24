@@ -1,14 +1,16 @@
+import CareerCircuit from "@/components/CareerCircuit";
 import EntryList from "@/components/EntryList";
 import { getEntries } from "@/lib/content";
 import { education, experience, projects, site } from "@/lib/site";
 
+// The heading column matches the career diagram's, so all the text lines up.
 function Section({ id, title, children }) {
   return (
-    <section aria-labelledby={id} className="mt-14">
-      <h2 id={id} className="section-title scroll-mt-6">
+    <section aria-labelledby={id} className="mt-16 gap-x-10 md:grid md:grid-cols-[17.5rem_minmax(0,1fr)]">
+      <h2 id={id} className="mb-4 scroll-mt-6 text-2xl font-bold leading-tight">
         {title}
       </h2>
-      {children}
+      <div className="max-w-xl">{children}</div>
     </section>
   );
 }
@@ -21,11 +23,13 @@ export default async function Home() {
 
   return (
     <>
-      <p className="label">{site.name}</p>
-      <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-        Solutions architect with a background in software engineering, data and test.
+      <h1 className="text-4xl font-extrabold leading-none tracking-tight sm:text-6xl">
+        {site.name}
       </h1>
-      <p className="mt-5 text-lg text-muted">
+      <p className="mt-5 max-w-2xl text-xl leading-snug sm:text-2xl sm:leading-snug">
+        Solutions architect with a background in software engineering, data and test.
+      </p>
+      <p className="mt-4 max-w-2xl text-muted">
         I lead discovery workshops, shape proposals and align technical solutions with
         business objectives. This site is a short CV, and a place to write about what
         I&apos;m learning.
@@ -37,29 +41,22 @@ export default async function Home() {
         <li><a href="/linkedin" className="inline-block py-1">LinkedIn</a></li>
       </ul>
 
-      <Section id="experience" title="Experience">
-        <ol className="divide-y divide-rule">
-          {experience.map((job) => (
-            <li key={job.dates} className="py-5">
-              <p className="label">{job.dates}</p>
-              <h3 className="mt-1 font-semibold">
-                {job.role}, {job.org}
-              </h3>
-              <p className="mt-1 text-muted">{job.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      <section aria-labelledby="experience" className="mt-16">
+        <h2 id="experience" className="mb-8 scroll-mt-6 text-2xl font-bold leading-tight">
+          Experience
+        </h2>
+        <CareerCircuit jobs={experience} />
+      </section>
 
       <Section id="projects" title="Projects">
-        <ul className="divide-y divide-rule">
+        <ul className="space-y-6">
           {projects.map((project) => (
-            <li key={project.name} className="py-5">
+            <li key={project.name}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="font-semibold">{project.name}</h3>
+                <h3 className="text-lg font-bold leading-snug">{project.name}</h3>
                 <p className="label">{project.status}</p>
               </div>
-              <p className="mt-1 text-muted">{project.text}</p>
+              <p className="mt-1">{project.text}</p>
             </li>
           ))}
         </ul>
@@ -78,19 +75,19 @@ export default async function Home() {
       )}
 
       <Section id="education" title="Education">
-        <ul className="divide-y divide-rule">
+        <ul className="space-y-6">
           {education.map((item) => (
-            <li key={item.school} className="py-5">
-              <p className="label">{item.dates}</p>
-              <h3 className="mt-1 font-semibold">{item.school}</h3>
-              <p className="mt-1 text-muted">{item.course}</p>
+            <li key={item.school}>
+              <h3 className="text-lg font-bold leading-snug">{item.school}</h3>
+              <p className="label mt-1">{item.dates}</p>
+              <p className="mt-1">{item.course}</p>
             </li>
           ))}
         </ul>
       </Section>
 
       <Section id="contact" title="Contact">
-        <p className="mt-5">
+        <p>
           Email me at <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </Section>

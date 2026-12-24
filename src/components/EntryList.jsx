@@ -3,14 +3,14 @@ import EntryMeta from "./EntryMeta";
 
 export default function EntryList({ entries, headingLevel: Heading = "h3" }) {
   return (
-    <ol className="divide-y divide-rule">
+    <ol className="space-y-6">
       {entries.map((entry) => (
-        <li key={entry.slug} className="py-5">
-          <EntryMeta entry={entry} />
-          <Heading className="mt-1 font-semibold">
+        <li key={entry.slug}>
+          <Heading className="text-lg font-bold leading-snug">
             <Link href={entry.href}>{entry.title}</Link>
           </Heading>
-          <p className="mt-1 text-muted">{entry.summary}</p>
+          <EntryMeta entry={entry} />
+          <p className="mt-1">{entry.summary}</p>
         </li>
       ))}
     </ol>
