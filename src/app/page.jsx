@@ -36,7 +36,11 @@ export default async function Home() {
       </p>
       <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
         {/* Plain links: these are redirects, so there is no page to prefetch. */}
-        <li><a href="/cv" className="inline-block py-1">CV (PDF)</a></li>
+        <li>
+          <a href="/cv" target="_blank" className="inline-block py-1">
+            CV (PDF)<span className="sr-only">, opens in a new tab</span>
+          </a>
+        </li>
         <li><a href="/github" className="inline-block py-1">GitHub</a></li>
         <li><a href="/linkedin" className="inline-block py-1">LinkedIn</a></li>
       </ul>
